@@ -1,6 +1,11 @@
 def bell(n):
     """
     Compute the n-th Bell number using the Bell triangle.
+
+    The n-th Bell number is used to count the number of equivalence
+    relations on a set of cardinality n or,
+    equivalently, the number of partitions it admits.
+
     Runs in O(n^2)
 
     :param n: a natural number
