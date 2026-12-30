@@ -6,7 +6,7 @@ def bell(n):
     relations on a set of cardinality n or,
     equivalently, the number of partitions it admits.
 
-    Runs in O(n^2)
+    Runs in time complexity O(n^2) and space complexity O(n).
 
     :param n: a natural number
     :return: the n-th Bell number
@@ -15,14 +15,17 @@ def bell(n):
         raise ValueError('n must be non-negative.')
     if n <= 1:
         return 1
-    a = [1]
-    for _ in range(2, n+1):
-        b = [0] * (len(a)+1)
-        b[0] = a[-1]
-        for i in range(len(a)):
-            b[i+1] = b[i] + a[i]
-        a = b
-    return a[-1]
+
+    dp = [0] * n
+    dp[0] = 1
+    for i in range(1, n):
+        prev = dp[i-1]
+        for j in range(1, i+1):
+            current = dp[j-1] + prev
+            dp[j-1] = prev
+            prev = current
+        dp[i] = prev
+    return dp[-1]
 
 if __name__ == '__main__':
     print(bell(5))
